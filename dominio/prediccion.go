@@ -3,6 +3,8 @@ package dominio
 import "time"
 
 type Prediccion struct {
-	FechaHora time.Time
-	Valores   map[Contaminante]DatoContaminante
+	Estacion       string
+	FechaHora      time.Time
+	Valores        map[Contaminante]DatoContaminante
+	DeportePosible bool
 }
