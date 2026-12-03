@@ -83,3 +83,13 @@ La configuración inicial del proyecto se realizará mediante las herramientas y
 [HU001 - Incertidumbre sobre la contaminación al practicar deporte](https://github.com/danifc23/CalidadAireDeporte/issues/2)
 
 [HU002 - Dificultad para elegir un horario con menor contaminación](https://github.com/danifc23/CalidadAireDeporte/issues/3)
+
+## Automatización
+
+Para instalar las dependencias:
+
+    make installdeps
+
+Para comprobar que el código compila:
+
+    make check

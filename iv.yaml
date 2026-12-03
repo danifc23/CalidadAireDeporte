@@ -1,0 +1,7 @@
+lenguaje: go
+
+entidad: ./dominio/medicion.go
+
+automatizar:
+  fichero: Makefile
+  orden: make

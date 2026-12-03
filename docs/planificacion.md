@@ -47,6 +47,9 @@ El contenido del paquete se determinará a partir del análisis del problema des
 A partir de esta historia de usuario se estudiarán los conceptos y las relaciones del dominio mediante issues, 
 justificando las decisiones tomadas antes de representarlas en código.
 En este milestone se trabajará únicamente en la modelización del problema, sin implementar todavía la lógica de negocio.
+También se incorporarán herramientas para gestionar las dependencias
+del proyecto y automatizar la comprobación de la sintaxis del código,
+sin implementar todavía la lógica de negocio.
 
 ### Criterio de validación:
 
@@ -54,6 +57,8 @@ El producto se considerará válido cuando:
 - Se haya seguido correctamente la metodología DDD para modelar el problema descrito en HU001, analizando el dominio mediante issues antes de escribir código.
 - La persona encargada de revisar el trabajo compruebe que el análisis realizado en los issues es adecuado al problema, que las decisiones de modelización
   están justificadas y que el código obtenido es coherente con ellas y suficiente para continuar el desarrollo.
+- Se disponga de un mecanismo automatizado para gestionar las dependencias
+  y comprobar la sintaxis del código desarrollado.
 
 Historias de usuario asociadas: HU001.
 
