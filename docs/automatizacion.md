@@ -24,3 +24,20 @@ Para comprobar la sintaxis he utilizado la orden
 El tiempo de ejecución ha sido de 0,006 segundos.
 
 ![Ejecución](capturas/make_ejecucion.png)
+
+### Task
+
+Para probar Task he utilizado la versión 3.55.0.
+He descargado y extraído el ejecutable desde su
+repositorio oficial de GitHub.
+
+El tiempo obtenido ha sido de 3,424 segundos.
+
+![Instalación](capturas/task_instalacion.png)
+
+Para comprobar la sintaxis he utilizado la misma
+orden que con Make, `gofmt -e -l ./dominio >/dev/null`.
+
+El tiempo de ejecución ha sido de 0,043 segundos.
+
+![Ejecución](capturas/task_ejecucion.png)
