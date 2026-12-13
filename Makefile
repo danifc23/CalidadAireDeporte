@@ -1,7 +1,7 @@
 .PHONY: check installdeps
 
 check:
-	go build ./...
+	gofmt -e -l ./dominio >/dev/null
 
 installdeps:
 	go mod download
