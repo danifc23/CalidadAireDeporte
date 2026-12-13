@@ -41,3 +41,20 @@ orden que con Make, `gofmt -e -l ./dominio >/dev/null`.
 El tiempo de ejecución ha sido de 0,043 segundos.
 
 ![Ejecución](capturas/task_ejecucion.png)
+
+### xc
+
+Para probar xc he utilizado la versión 0.9.0.
+He descargado y extraído el ejecutable desde su
+repositorio oficial de GitHub.
+
+El tiempo obtenido ha sido de 2,209 segundos.
+
+![Instalación](capturas/xc_instalacion.png)
+
+Para comprobar la sintaxis he utilizado la misma
+orden que con Make y Task.
+
+El tiempo de ejecución ha sido de 0,012 segundos.
+
+![Ejecución](capturas/xc_ejecucion.png)
