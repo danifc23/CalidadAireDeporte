@@ -67,3 +67,12 @@ El tiempo de ejecución ha sido de 0,012 segundos.
 Tras realizar las pruebas, he decidido utilizar Make
 porque ha obtenido los menores tiempos tanto en la
 descarga y extracción como en la ejecución de la tarea.
+
+## Gestor de dependencias
+
+Para gestionar las dependencias del proyecto utilizo Go Modules,
+ya que es el gestor que incorpora Go y no requiere instalar
+ninguna herramienta adicional.
+
+Las dependencias se especifican en el fichero "go.mod"
+y se descargan mediante "go mod download".
