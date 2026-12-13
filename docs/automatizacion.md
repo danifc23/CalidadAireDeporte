@@ -58,3 +58,12 @@ orden que con Make y Task.
 El tiempo de ejecución ha sido de 0,012 segundos.
 
 ![Ejecución](capturas/xc_ejecucion.png)
+
+### Elección del gestor de tareas
+    - Make se instala en 0,769s, y se ejecuta en 0,006s
+    - Task se instala en 3,424s y se ejecuta en 0,043s
+    - xc se instala en 2,209s y se ejecuta en 0,012s
+
+Tras realizar las pruebas, he decidido utilizar Make
+porque ha obtenido los menores tiempos tanto en la
+descarga y extracción como en la ejecución de la tarea.
