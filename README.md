@@ -90,6 +90,8 @@ Para instalar las dependencias:
 
     make installdeps
 
-Para comprobar que el código compila:
+Para comprobar la sintaxis del código:
 
     make check
+
+[Justificación de las herramientas utilizadas](docs/automatizacion.md)
