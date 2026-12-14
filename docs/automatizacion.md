@@ -10,7 +10,6 @@ Las pruebas se realizan en Ubuntu 24.04.
 
 ### Make
 
-Para probar Make he utilizado la versión 4.3.
 He descargado y extraído el paquete disponible en
 los repositorios de Ubuntu.
 
@@ -27,7 +26,6 @@ El tiempo de ejecución ha sido de 0,006 segundos.
 
 ### Task
 
-Para probar Task he utilizado la versión 3.55.0.
 He descargado y extraído el ejecutable desde su
 repositorio oficial de GitHub.
 
@@ -44,7 +42,6 @@ El tiempo de ejecución ha sido de 0,043 segundos.
 
 ### xc
 
-Para probar xc he utilizado la versión 0.9.0.
 He descargado y extraído el ejecutable desde su
 repositorio oficial de GitHub.
 
