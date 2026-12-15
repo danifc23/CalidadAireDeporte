@@ -95,3 +95,11 @@ Para comprobar la sintaxis del código:
     make check
 
 [Justificación de las herramientas utilizadas](docs/automatizacion.md)
+
+## Ejecución de tests
+
+Para ejecutar los tests del proyecto:
+
+```bash
+make test
+```
