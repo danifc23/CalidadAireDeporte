@@ -1,6 +1,23 @@
 # Automatización
 
-## Búsqueda de gestores de tareas
+## Gestor de tareas
+
+### Requisitos
+- Permitir automatizar la comprobación de sintaxis, la instalación de dependencias y futuras tareas del proyecto.
+- Poder ejecutarse en Linux.
+- Permitir su instalación y uso en el espacio del usuario, sin permisos de administrador.
+
+### Criterios de comparación
+
+En cuanto a estándares, make está definido por POSIX, mientras que Task, xc y taskctl no siguen dicha especificación. Go no exige utilizar un gestor de tareas concreto, por lo que no he descartado ninguna herramienta por este motivo.
+
+He tenido en cuenta dos factores para escoger:
+ - Tiempo de instalacion
+ - Tiempo de ejecucion
+
+El gestor ideal será el que consiga el menor de estos tiempos.
+
+### Búsqueda de herramientas
 
 Para buscar gestores de tareas he consultado las siguientes
 fuentes:
@@ -10,113 +27,78 @@ fuentes:
 - [Alternativas a Just](https://just.systems/man/en/alternatives-and-prior-art.html):
   donde he encontrado Make y otras alternativas como
   Task, Maid, Robo y Mask.
-
-Para el proyecto necesito un gestor de tareas que permita
-ejecutar órdenes de terminal para automatizar la comprobación
-de sintaxis del código Go.
-
-He seleccionado las siguientes herramientas para realizar
-la comparación:
-
-- Make: permite definir tareas mediante un Makefile.
-- Task: permite definir tareas mediante un fichero YAML.
-- xc: permite definir tareas en un fichero Markdown.
-- taskctl: permite definir tareas mediante YAML, JSON o TOML.
-
-Estas herramientas permiten ejecutar órdenes de terminal
-sin necesidad de implementar las tareas mediante código
-adicional, como ocurre con Mage.
-
-He descartado Just porque su forma de definir tareas
-es similar a la de Make.
-
-## Comparación de gestores de tareas
-
-Para comparar Make, Task, xc y taskctl se tendrá en cuenta
-el tiempo de instalación y el tiempo de ejecución
-de la comprobación de sintaxis.
+  
+Me he decantado por comparar Make, xc, Task y taskctl, ya que cumplen los requesitos y permiten realizar las pruebas sin instalar un entorno de programación adicional.
+  
+### Comparación de herramientas
 
 Las pruebas se realizan en Ubuntu 24.04.
 
-### Make
-
-He descargado y extraído el paquete disponible en
-los repositorios de Ubuntu.
+Con Make, he descargado y extraído el paquete disponible en los repositorios de Ubuntu.
 
 El tiempo obtenido ha sido de 0,769 segundos.
 
 ![Instalación](capturas/make_instalacion.png)
 
-Para comprobar la sintaxis he utilizado la orden
-`gofmt -e -l ./dominio >/dev/null`.
-
 El tiempo de ejecución ha sido de 0,006 segundos.
 
 ![Ejecución](capturas/make_ejecucion.png)
 
-### Task
 
-He descargado y extraído el ejecutable desde su
-repositorio oficial de GitHub.
+Task lo he descargado y extraído el ejecutable desde su repositorio oficial de GitHub.
 
 El tiempo obtenido ha sido de 3,424 segundos.
 
 ![Instalación](capturas/task_instalacion.png)
 
-Para comprobar la sintaxis he utilizado la misma
-orden que con Make, `gofmt -e -l ./dominio >/dev/null`.
-
 El tiempo de ejecución ha sido de 0,043 segundos.
 
 ![Ejecución](capturas/task_ejecucion.png)
 
-### xc
 
-He descargado y extraído el ejecutable desde su
-repositorio oficial de GitHub.
+Al igual que Task, xc lo he descargado desde su repositorio oficial de GitHub.
 
 El tiempo obtenido ha sido de 2,209 segundos.
 
 ![Instalación](capturas/xc_instalacion.png)
 
-Para comprobar la sintaxis he utilizado la misma
-orden que con Make y Task.
 
 El tiempo de ejecución ha sido de 0,012 segundos.
 
 ![Ejecución](capturas/xc_ejecucion.png)
 
-### taskctl
-
-He descargado y extraído el ejecutable desde su
-repositorio oficial de GitHub.
+Para taskctl lo he descargado y extraído el ejecutable también desde su repositorio oficial de GitHub.
 
 El tiempo obtenido ha sido de 1,667 segundos.
 
 ![Instalación](capturas/taskctl_instalacion.png)
-
-Para comprobar la sintaxis he utilizado la misma
-orden que con las herramientas anteriores.
 
 El tiempo de ejecución ha sido de 0,008 segundos.
 
 ![Ejecución](capturas/taskctl_ejecucion.png)
 
 ### Elección del gestor de tareas
-    - Make se instala en 0,769s, y se ejecuta en 0,006s
-    - taskctl se instala en 1,667s y se ejecuta en 0,008s
-    - Task se instala en 3,424s y se ejecuta en 0,043s
-    - xc se instala en 2,209s y se ejecuta en 0,012s
 
-Tras realizar las pruebas, he decidido utilizar Make
-porque ha obtenido los menores tiempos tanto en la
-descarga y extracción como en la ejecución de la tarea.
+Al final he decidido quedarme con make
+
+Ha sido el que ha obtenido el menor tiempo al instalarse, y en las pruebas de ejecución. 
 
 ## Gestor de dependencias
+### Requisitos
 
-Para gestionar las dependencias del proyecto utilizo Go Modules,
-ya que es el gestor que incorpora Go y no requiere instalar
-ninguna herramienta adicional.
+- Ser compatible con la versión de Go utilizada en el proyecto.
+- Permitir automatizar la descarga de dependencias.
+- Recibir mantenimiento actualmente.
 
-Las dependencias se especifican en el fichero "go.mod"
-y se descargan mediante "go mod download".
+### Búsqueda de herramientas
+
+He encontrado varias gestores en [lista de gestores](https://go.googlesource.com/wiki/+/bc20d9d7e8ab45f9bebabd02cdae80bcb61291f2/PackageManagementTools.md)
+Como bien indica la [Wiki de go](https://go.dev/wiki/Modules), desde la 1.14 se recomienda una migración a Go Modules, ademas otras herramientas,
+como [govendor](https://github.com/kardianos/govendor) su propio creador dice de utilizar Go Modules, y otras de la misma lista anterior, directamente están archivadas, como es el caso de 
+[dep](https://github.com/golang/dep) y [godep](https://github.com/tools/godep).
+
+### Elección del gestor de dependencias
+Teniendo en cuenta lo anterior, que cumple los requesitos y que Go recomienda la migracion, he decidido quedarme con Go Modules
+
+Las dependencias se especifican en el fichero `go.mod` y se descargan mediante `go mod download`.
+
