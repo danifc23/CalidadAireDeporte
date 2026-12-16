@@ -14,8 +14,8 @@ En cuanto a estándares, make está definido por POSIX, mientras que Task, xc y 
 He tenido en cuenta dos factores para escoger:
  - Tiempo de instalacion
  - Tiempo de ejecucion
-
-El gestor ideal será el que consiga el menor de estos tiempos.
+ 
+Para medir el tiempo de ejecución realizaré 30 pruebas por herramienta, mediante un bucle en Bash, utilizando el comando `time` para medir el tiempo real de ejecución y calculando la media de los resultados obtenidos.
 
 ### Búsqueda de herramientas
 
@@ -28,7 +28,8 @@ fuentes:
   donde he encontrado Make y otras alternativas como
   Task, Maid, Robo y Mask.
   
-Me he decantado por comparar Make, xc, Task y taskctl, ya que cumplen los requesitos y permiten realizar las pruebas sin instalar un entorno de programación adicional.
+Me he decantado por comparar Make, xc, Task, taskctl, Mask y Robo ya que cumplen los requesitos y permiten realizar las pruebas sin instalar un entorno de programación adicional.
+En el caso de Maid, ha sido descartado porque requiere Node.js, lo que supondría añadir otra dependencia al proyecto.
   
 ### Comparación de herramientas
 
@@ -36,52 +37,84 @@ Las pruebas se realizan en Ubuntu 24.04.
 
 Con Make, he descargado y extraído el paquete disponible en los repositorios de Ubuntu.
 
+Se ha instalado con "time (apt download make && dpkg-deb -x make_*.deb instalado)". 
+
 El tiempo obtenido ha sido de 0,769 segundos.
 
 ![Instalación](capturas/make_instalacion.png)
 
-El tiempo de ejecución ha sido de 0,006 segundos.
+El tiempo de ejecución ha sido de 0,002967 segundos.
 
 ![Ejecución](capturas/make_ejecucion.png)
 
 
 Task lo he descargado y extraído el ejecutable desde su repositorio oficial de GitHub.
 
+Se ha instalado con "time (wget https://github.com/go-task/task/releases/download/v3.55.0/task_linux_amd64.tar.gz && tar -xzf task_linux_amd64.tar.gz)". 
+
 El tiempo obtenido ha sido de 3,424 segundos.
 
 ![Instalación](capturas/task_instalacion.png)
 
-El tiempo de ejecución ha sido de 0,043 segundos.
+El tiempo de ejecución ha sido de 0,026400 segundos.
 
 ![Ejecución](capturas/task_ejecucion.png)
 
 
 Al igual que Task, xc lo he descargado desde su repositorio oficial de GitHub.
 
+Se ha instalado con "time (wget https://github.com/joerdav/xc/releases/download/v0.9.0/xc_0.9.0_linux_amd64.tar.gz && tar -xzf xc_0.9.0_linux_amd64.tar.gz)".
+
 El tiempo obtenido ha sido de 2,209 segundos.
 
 ![Instalación](capturas/xc_instalacion.png)
 
-
-El tiempo de ejecución ha sido de 0,012 segundos.
+El tiempo de ejecución ha sido de 0,003133 segundos.
 
 ![Ejecución](capturas/xc_ejecucion.png)
 
 Para taskctl lo he descargado y extraído el ejecutable también desde su repositorio oficial de GitHub.
 
-El tiempo obtenido ha sido de 1,667 segundos.
+Se ha instalado con "time (wget -q https://github.com/taskctl/taskctl/releases/download/1.4.2/taskctl_1.4.2_linux_amd64.tar.gz -O /tmp/prueba_taskctl/taskctl.tar.gz && tar -xzf /tmp/prueba_taskctl/taskctl.tar.gz -C /tmp/prueba_taskctl && install -m 755 /tmp/prueba_taskctl/taskctl ~/.local/bin/taskctl)".
+
+El tiempo obtenido ha sido de 1,496 segundos.
 
 ![Instalación](capturas/taskctl_instalacion.png)
 
-El tiempo de ejecución ha sido de 0,008 segundos.
+El tiempo de ejecución ha sido de 0,003267 segundos.
 
 ![Ejecución](capturas/taskctl_ejecucion.png)
 
+Para Mask he descargado y extraído el ejecutable desde su repositorio oficial de GitHub.
+
+Se ha instalado con "time (curl -fsSL https://github.com/jacobdeichert/mask/releases/download/mask/0.11.7/mask-0.11.7-x86_64-unknown-linux-gnu.zip -o "$tmp/mask.zip" && unzip -q "$tmp/mask.zip" -d "$tmp" && install -m 755 "$(find "$tmp" -type f -name mask -print -quit)" ~/.local/bin/mask)".
+
+El tiempo obtenido ha sido de 1,115 segundos.
+
+![Instalación](capturas/mask_instalacion.png)
+
+El tiempo medio de ejecución tras 30 pruebas ha sido de 0,002933 segundos.
+
+![Ejecución](capturas/mask_ejecucion.png)
+
+
+Para Robo también he descargado y extraído el ejecutable desde su repositorio oficial de GitHub.
+
+Se ha instalado con "time (curl -fsSL https://github.com/tj/robo/releases/download/v0.8.0/robo_linux_amd64.gz -o "$tmp/robo.gz" && gzip -d "$tmp/robo.gz" && install -m 755 "$tmp/robo" ~/.local/bin/robo)".
+
+El tiempo obtenido ha sido de 1,261 segundos.
+
+![Instalación](capturas/robo_instalacion.png)
+
+El tiempo medio de ejecución tras 30 pruebas ha sido de 0,003000 segundos.
+
+![Ejecución](capturas/robo_ejecucion.png)
+
 ### Elección del gestor de tareas
 
-Al final he decidido quedarme con make
+Al final he decidido quedarme con Mask.
 
-Ha sido el que ha obtenido el menor tiempo al instalarse, y en las pruebas de ejecución. 
+Ha obtenido el menor tiempo medio de ejecución y uno de los menores tiempos de instalación.
 
 ## Gestor de dependencias
 ### Búsqueda de herramientas
