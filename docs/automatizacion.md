@@ -84,12 +84,6 @@ Al final he decidido quedarme con make
 Ha sido el que ha obtenido el menor tiempo al instalarse, y en las pruebas de ejecución. 
 
 ## Gestor de dependencias
-### Requisitos
-
-- Ser compatible con la versión de Go utilizada en el proyecto.
-- Permitir automatizar la descarga de dependencias.
-- Recibir mantenimiento actualmente.
-
 ### Búsqueda de herramientas
 
 He encontrado varias gestores en [lista de gestores](https://go.googlesource.com/wiki/+/bc20d9d7e8ab45f9bebabd02cdae80bcb61291f2/PackageManagementTools.md)
@@ -97,8 +91,6 @@ Como bien indica la [Wiki de go](https://go.dev/wiki/Modules), desde la 1.14 se 
 como [govendor](https://github.com/kardianos/govendor) su propio creador dice de utilizar Go Modules, y otras de la misma lista anterior, directamente están archivadas, como es el caso de 
 [dep](https://github.com/golang/dep) y [godep](https://github.com/tools/godep).
 
-### Elección del gestor de dependencias
-Teniendo en cuenta lo anterior, que cumple los requesitos y que Go recomienda la migracion, he decidido quedarme con Go Modules
-
 Las dependencias se especifican en el fichero `go.mod` y se descargan mediante `go mod download`.
+
 
