@@ -88,10 +88,10 @@ La configuración inicial del proyecto se realizará mediante las herramientas y
 
 Para instalar las dependencias:
 
-    make installdeps
+    mask installdeps
 
 Para comprobar la sintaxis del código:
 
-    make check
+    mask check
 
 [Justificación de las herramientas utilizadas](docs/automatizacion.md)
