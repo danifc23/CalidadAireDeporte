@@ -2,14 +2,7 @@
 
 ## Gestor de tareas
 
-### Requisitos
-- Permitir automatizar la comprobación de sintaxis, la instalación de dependencias y futuras tareas del proyecto.
-- Poder ejecutarse en Linux.
-- Permitir su instalación y uso en el espacio del usuario, sin permisos de administrador.
-
 ### Criterios de comparación
-
-En cuanto a estándares, make está definido por POSIX, mientras que Task, xc y taskctl no siguen dicha especificación. Go no exige utilizar un gestor de tareas concreto, por lo que no he descartado ninguna herramienta por este motivo.
 
 He tenido en cuenta dos factores para escoger:
  - Tiempo de instalacion
@@ -28,7 +21,7 @@ fuentes:
   donde he encontrado Make y otras alternativas como
   Task, Maid, Robo y Mask.
   
-Me he decantado por comparar Make, xc, Task, taskctl, Mask y Robo ya que cumplen los requesitos y permiten realizar las pruebas sin instalar un entorno de programación adicional.
+Me he decantado por comparar Make, xc, Task, taskctl, Mask y Robo ya que permiten realizar las pruebas sin instalar un entorno de programación adicional.
 En el caso de Maid, ha sido descartado porque requiere Node.js, lo que supondría añadir otra dependencia al proyecto.
   
 ### Comparación de herramientas
